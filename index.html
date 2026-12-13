@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ix Gallery Hub — 专为 Xbox 玩家打造的 Android 游戏画廊与游玩画像</title>
+  <meta
+    name="description"
+    content="专为 Xbox 玩家打造的 Android 游戏截图与录像管理应用。随时浏览并收藏云端高光、加密直连 Windows 电脑画廊、按游戏整理 OneDrive，并生成专属深度游玩画像。"
+  />
+  <meta name="theme-color" content="#141518" />
+
+  <!-- Open Graph & Social Preview (PNG for wide crawler compatibility) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ix Gallery Hub" />
+  <meta property="og:title" content="ix Gallery Hub — Xbox Game Gallery & Play Profile for Android" />
+  <meta
+    property="og:description"
+    content="Browse and save Xbox cloud captures before they expire, stream your Windows PC library over an encrypted link, organize OneDrive by game, and explore your Play Profile."
+  />
+  <meta property="og:url" content="https://ailinician.github.io/ix-gallery-hub/" />
+  <meta property="og:image" content="https://ailinician.github.io/ix-gallery-hub/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ix Gallery Hub — Xbox Game Gallery for Android" />
+  <meta
+    name="twitter:description"
+    content="Your Xbox screenshots, 4K clips, OneDrive organizer, and Play Profile — always in your pocket."
+  />
+  <meta name="twitter:image" content="https://ailinician.github.io/ix-gallery-hub/assets/og-cover.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ix Gallery Hub Home">
+        <img class="brand-icon" src="assets/app-icon.webp" alt="ix Gallery Hub" width="34" height="34" />
+        <span class="brand-name">ix Gallery Hub</span>
+        <span class="brand-badge">Android</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#preview" data-i18n="navPreview">界面预览</a>
+        <a href="#features" data-i18n="navFeatures">核心体验</a>
+        <a href="#companion" data-i18n="navWindows">Windows 桌面端</a>
+        <a href="#download" data-i18n="navDownload">下载与校验</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="langToggle"
+          class="lang-toggle"
+          aria-label="Switch language"
+        >
+          <span data-lang-indicator="zh-CN">中文</span>
+          <span class="sep">/</span>
+          <span data-lang-indicator="en">EN</span>
+        </button>
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/ix-gallery-hub-arm64-v8a.apk"
+          data-i18n="navDownloadCta"
+        >下载 APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">v1.0.0 正式版 · Fluent 2 深色设计 · 支持 8 种语言</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">把你的 Xbox 高光时刻，随时装进口袋</h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            专为 Xbox 玩家打造的 Android 游戏画廊与伴侣应用。随时浏览并保存云端截图与精彩录像、扫码直连你的 Windows 电脑画廊、一键整理杂乱的 OneDrive，还能解锁专属深度游玩画像。
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/ix-gallery-hub-arm64-v8a.apk"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+              <span data-i18n="heroDownloadPrimary">下载 Android 版（推荐）</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#download" data-i18n="heroDownloadSecondary">
+              其他架构与 SHA-256 校验
+            </a>
+          </div>
+
+          <p class="hero-meta-note">
+            <span data-i18n="heroMetaRecommended">arm64-v8a · 适用于绝大多数现代安卓手机</span>
+            <code>v1.0.0</code>
+            <code id="heroArm64Size">30.1 MB</code>
+          </p>
+
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span data-i18n="trustSignIn">微软页面直登，密码不经过本应用</span>
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span data-i18n="trustPrivacy">无广告 · 无行为追踪</span>
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="10" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span data-i18n="trustSigned">正式签名 APK，提供完整校验值</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-artwork-card">
+            <img
+              src="assets/hero-card.webp"
+              alt="ix Gallery Hub controller and frosted glass media showcase"
+              width="1220"
+              height="980"
+              fetchpriority="high"
+            />
+            <div class="hero-artwork-footer">
+              <div class="tier-pills">
+                <span class="tier-pill">
+                  <span class="tier-dot cloud" aria-hidden="true"></span>
+                  <span data-i18n="tierCloud">Xbox 云端</span>
+                </span>
+                <span class="tier-pill">
+                  <span class="tier-dot remote" aria-hidden="true"></span>
+                  <span data-i18n="tierRemote">Windows 电脑</span>
+                </span>
+                <span class="tier-pill">
+                  <span class="tier-dot phone" aria-hidden="true"></span>
+                  <span data-i18n="tierPhone">手机相册</span>
+                </span>
+              </div>
+              <span class="version-chip">Signed APK · v1.0.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Preview + Compact 6-Color Switcher -->
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="previewTitle">为 Xbox 玩家打磨的掌上画廊</h2>
+            <p class="section-subtitle" data-i18n="previewSubtitle">
+              切换下方功能视图，体验 Fluent 2 深色质感；右侧可试切精选主题色（应用内含 21 款游戏配色，并支持同步你的 Xbox 主机主色调）。
+            </p>
+          </div>
+
+          <div class="accent-bar" role="group" aria-label="Theme accent preview">
+            <span class="accent-bar-label" data-i18n="accentLabel">主题色预览</span>
+            <div id="accentDots" class="accent-dots"></div>
+            <span id="accentActiveName" class="accent-active-name">原野征途</span>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="feature-tabs" role="tablist" aria-label="App feature views">
+            <button type="button" class="feature-tab" role="tab" aria-selected="true" data-tab="cloud">
+              <div class="feature-tab-head">
+                <span class="feature-tab-title">
+                  <span class="feature-tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tabCloudTitle">Xbox 云端画廊</span>
+                </span>
+                <span class="feature-tab-tag" data-i18n="tabCloudTag">随时保存防过期</span>
+              </div>
+              <p class="feature-tab-desc" data-i18n="tabCloudDesc">
+                按游戏归类浏览主机上传的截图与录像，本地智能缓存秒开翻阅，一键保存到手机相册并分享给好友。
+              </p>
+            </button>
+
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="pc">
+              <div class="feature-tab-head">
+                <span class="feature-tab-title">
+                  <span class="feature-tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <path d="M8 21h8M12 17v4" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tabPcTitle">直连电脑画廊</span>
+                </span>
+                <span class="feature-tab-tag" data-i18n="tabPcTag">扫码配对 · 4K 流畅播</span>
+              </div>
+              <p class="feature-tab-desc" data-i18n="tabPcDesc">
+                配合 Windows 桌面端扫码配对，在家用 Wi-Fi 或自定义远程地址下加密直连电脑媒体库，大体积 4K 录像无需占用手机空间即可随时回看。
+              </p>
+            </button>
+
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="profile">
+              <div class="feature-tab-head">
+                <span class="feature-tab-title">
+                  <span class="feature-tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 3v18h18" />
+                      <path d="M7 15v-4M12 15V7M17 15v-7" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tabProfileTitle">深度游玩画像</span>
+                </span>
+                <span class="feature-tab-tag" data-i18n="tabProfileTag">离线分析 · 一键导出</span>
+              </div>
+              <p class="feature-tab-desc" data-i18n="tabProfileDesc">
+                梳理游玩时长天梯、全成就通关名单、24 小时游玩节奏、类型分布，以及「弃坑」与「回坑」足迹，支持导出 Markdown / JSON 报告。
+              </p>
+            </button>
+
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="onedrive">
+              <div class="feature-tab-head">
+                <span class="feature-tab-title">
+                  <span class="feature-tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                    </svg>
+                  </span>
+                  <span data-i18n="tabOneDriveTitle">OneDrive 按游戏整理</span>
+                </span>
+                <span class="feature-tab-tag" data-i18n="tabOneDriveTag">两步预览 · 一键还原</span>
+              </div>
+              <p class="feature-tab-desc" data-i18n="tabOneDriveDesc">
+                把全堆在同一个文件夹的 Xbox 截图录像自动归类到各游戏子目录；先预览再执行，后台稳健运行，随时可按回执一键还原。
+              </p>
+            </button>
+          </div>
+
+          <div class="phone-stage">
+            <p id="mobileTabSummary" class="mobile-tab-summary" aria-live="polite"></p>
+            <div class="phone-frame" aria-live="polite">
+              <div class="phone-screen">
+                <div class="phone-statusbar">
+                  <span>9:41</span>
+                  <span class="phone-camera-dot" aria-hidden="true"></span>
+                  <span>5G · 98%</span>
+                </div>
+                <div id="phoneBody" class="phone-body"></div>
+                <div id="phoneNavbar" class="phone-navbar"></div>
+              </div>
+            </div>
+            <span class="phone-caption" data-i18n="phoneCaption">交互式 Fluent 2 界面示意 · 随上方主题色实时变化</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="featuresTitle">每个细节，都围绕真实游玩场景</h2>
+            <p class="section-subtitle" data-i18n="featuresSubtitle">
+              不堆砌花哨噱头，专注把截图备份、影音回看、云盘整理与游玩统计做到顺手、安心。
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <h3 data-i18n="f1Title">三端画廊清晰分层</h3>
+            <p data-i18n="f1Desc">Xbox 云端、Windows 电脑与本机相册各司其职，用清晰色标区分来源，已备份与待保存状态一目了然。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </div>
+            <h3 data-i18n="f2Title">高清缩放与流畅录像播放</h3>
+            <p data-i18n="f2Desc">沉浸式全屏左右滑动浏览，支持双指放大细看游戏画面细节，以及顺滑的高清游戏录像拖动播放。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+            </div>
+            <h3 data-i18n="f3Title">原生系统回收站保护</h3>
+            <p data-i18n="f3Desc">整理手机相册时支持移入 Android 系统回收站，误删也能随时找回或彻底清理，告别手滑遗憾。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5A2.5 2.5 0 0 1 15.8 13H17a4 4 0 0 0 4-4c0-3.3-4-6-9-6Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="f4Title">21 款游戏配色 + 主机色同步</h3>
+            <p data-i18n="f4Desc">内置 21 款灵感源自经典游戏世界的强调色，还能自动跟随你在 Xbox 主机上设置的个人主题色。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="f5Title">隐私优先，零自建媒体服务器</h3>
+            <p data-i18n="f5Desc">账号凭据仅加密保存在你的设备本地，应用不设任何中转服务器存储你的截图或录像；错误报告可随时在设置中关闭。</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+              </svg>
+            </div>
+            <h3 data-i18n="f6Title">全量 8 种语言与独立账号切换</h3>
+            <p data-i18n="f6Desc">完整支持简中、英、日、韩、德、法、西、葡 8 种语言；Xbox 与 OneDrive 账号完全独立管理，切换账号互不干扰。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows Companion -->
+    <section id="companion" class="section">
+      <div class="container">
+        <div class="companion-card">
+          <div>
+            <span class="companion-eyebrow" data-i18n="winEyebrow">Windows 10 / 11 桌面搭档</span>
+            <h2 data-i18n="winTitle">搭配 Windows 桌面端，解锁完整跨端体验</h2>
+            <p data-i18n="winDesc">
+              在电脑上用 ix Gallery Hub 一键批量备份即将过期的 Xbox 云端截图与 4K 录像到硬盘，再打开手机扫码加密直连——海量游戏素材安全归档于 PC，随手翻看于掌间。
+            </p>
+          </div>
+          <div class="companion-actions">
+            <a
+              class="btn btn-primary"
+              href="https://apps.microsoft.com/detail/9MWWLK6S8B4G"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 3h8.5v8.5H3V3Zm9.5 0H21v8.5h-8.5V3ZM3 12.5h8.5V21H3v-8.5Zm9.5 0H21V21h-8.5v-8.5Z" />
+              </svg>
+              <span data-i18n="winCta">前往 Microsoft Store 获取</span>
+            </a>
+            <span class="companion-note" data-i18n="winTrialNote">支持 7 天免费试用 · Microsoft Store 安全分发</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Verification -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="dlTitle">下载 Android 安装包与校验</h2>
+            <p class="section-subtitle" data-i18n="dlSubtitle">
+              所有安装包均由发布密钥正式签名，直链托管于 GitHub Releases。绝大多数现代安卓手机直接下载 arm64-v8a 即可。
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <!-- arm64-v8a -->
+          <article class="dl-card recommended">
+            <div class="dl-card-head">
+              <span class="dl-abi">arm64-v8a</span>
+              <span class="dl-badge" data-i18n="dlRecommendedBadge">推荐 · 99% 手机</span>
+            </div>
+            <p class="dl-desc" data-i18n="dlArm64Desc">适用于 2018 年以来的绝大多数 64 位 Android 手机与平板。</p>
+            <div class="dl-meta">
+              <span>v1.0.0 · Android 7.0+</span>
+              <span id="size-arm64">30.1 MB</span>
+            </div>
+            <div class="hash-box">
+              <span class="hash-value" id="hash-arm64" title="c2094c13ba3bf8fa2d53ff6cb5f59ae185d8775158d2aa2a46cf28f61cd73e16">c2094c13ba3bf8fa2d53ff6cb5f59ae185d8775158d2aa2a46cf28f61cd73e16</span>
+              <button type="button" class="copy-hash-btn" data-copy-target="hash-arm64" data-i18n="copyHash">复制 SHA-256</button>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/ix-gallery-hub-arm64-v8a.apk"
+              data-i18n="dlBtnArm64"
+            >下载 arm64-v8a APK</a>
+          </article>
+
+          <!-- armeabi-v7a -->
+          <article class="dl-card">
+            <div class="dl-card-head">
+              <span class="dl-abi">armeabi-v7a</span>
+              <span class="dl-badge dl-badge-muted" data-i18n="dlLegacyBadge">旧款 32 位</span>
+            </div>
+            <p class="dl-desc" data-i18n="dlArm32Desc">适用于较老的 32 位 ARM 架构 Android 设备。</p>
+            <div class="dl-meta">
+              <span>v1.0.0 · Android 7.0+</span>
+              <span id="size-arm32">26.3 MB</span>
+            </div>
+            <div class="hash-box">
+              <span class="hash-value" id="hash-arm32" title="c950047f87cef49ef2f140a7f3e80d73635eb6d8e8b39238a0ac38e095349c0a">c950047f87cef49ef2f140a7f3e80d73635eb6d8e8b39238a0ac38e095349c0a</span>
+              <button type="button" class="copy-hash-btn" data-copy-target="hash-arm32" data-i18n="copyHash">复制 SHA-256</button>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/ix-gallery-hub-armeabi-v7a.apk"
+              data-i18n="dlBtnArm32"
+            >下载 armeabi-v7a APK</a>
+          </article>
+
+          <!-- x86_64 -->
+          <article class="dl-card">
+            <div class="dl-card-head">
+              <span class="dl-abi">x86_64</span>
+              <span class="dl-badge dl-badge-muted" data-i18n="dlX64Badge">模拟器 / x64</span>
+            </div>
+            <p class="dl-desc" data-i18n="dlX64Desc">适用于 Android 模拟器、WSA 或 x86_64 架构平板。</p>
+            <div class="dl-meta">
+              <span>v1.0.0 · Android 7.0+</span>
+              <span id="size-x64">32.4 MB</span>
+            </div>
+            <div class="hash-box">
+              <span class="hash-value" id="hash-x64" title="21f5f9dc991fed37d4a7bc336099ef438d4179c308ee1d7f1fca858166bddd92">21f5f9dc991fed37d4a7bc336099ef438d4179c308ee1d7f1fca858166bddd92</span>
+              <button type="button" class="copy-hash-btn" data-copy-target="hash-x64" data-i18n="copyHash">复制 SHA-256</button>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/ix-gallery-hub-x86_64.apk"
+              data-i18n="dlBtnX64"
+            >下载 x86_64 APK</a>
+          </article>
+        </div>
+
+        <div class="dl-utility-bar">
+          <span data-i18n="dlVerifyTip">下载后可对照下方校验清单核验文件完整性，确保安装包未经篡改。</span>
+          <div class="dl-utility-links">
+            <a href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+            <a href="https://github.com/ailinician/ix-gallery-hub/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAllReleases">查看 GitHub Releases 发布说明</a>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq1Q">如何安装下载好的 APK 文件？</summary>
+            <p data-i18n="faq1A">点击下载完成后，在手机通知栏或文件管理器中打开 APK 文件。若系统提示「禁止安装未知来源应用」，在弹窗中允许浏览器或文件管理器安装一次即可，安装后可随时关闭该权限。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq2Q">不确定手机是什么架构，选哪一个？</summary>
+            <p data-i18n="faq2A">直接选择推荐的 arm64-v8a 版本即可。市面上几乎所有近年的 64 位安卓手机都使用这一架构；只有在极少数老旧 32 位机型无法安装时，才需要改用 armeabi-v7a。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq3Q">没有 Windows 电脑端，可以单独使用 Android 版吗？</summary>
+            <p data-i18n="faq3A">完全可以！浏览并保存 Xbox 云端截图与录像、生成深度游玩画像、整理 OneDrive 媒体文件夹以及管理本机游戏相册都可以独立在手机上完成。搭配 Windows 桌面端还能额外解锁扫码直连电脑画廊。</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq4Q">登录 Xbox 和 OneDrive 账号安全吗？</summary>
+            <p data-i18n="faq4A">登录过程直接跳转到微软登录页面完成，你的账号密码不会经过本应用。授权凭据仅加密保存在你自己的设备本地，我们没有任何后台服务器保存你的账号或媒体文件。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <img class="brand-icon" src="assets/app-icon.webp" alt="" width="28" height="28" />
+          <span>ix Gallery Hub · © 2026 ailin_ician</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://gist.github.com/ailinician/fdc8ad4c8b11a51b16e6bd272de0d718" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">隐私政策</a>
+          <a href="https://apps.microsoft.com/detail/9MWWLK6S8B4G" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+          <a href="https://github.com/ailinician/ix-gallery-hub/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a href="mailto:ailinician@gmail.com" data-i18n="footerContact">联系反馈</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer" data-i18n="footerDisclaimer">
+        注：ix Gallery Hub 是一款独立第三方应用，与 Microsoft 或 Xbox 无官方隶属或背书关系。Xbox、OneDrive 及 Microsoft Store 均为 Microsoft Corporation 的注册商标。
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
