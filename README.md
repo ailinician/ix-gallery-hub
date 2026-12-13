@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ailinician.github.io/ix-gallery-hub/"><strong>🌐 访问官方分发主页 / Visit Landing Page</strong></a>
+  <a href="https://ailinician.github.io/ix-gallery-hub/"><strong>🌐 访问下载主页 / Visit Landing Page</strong></a>
   ·
   <a href="https://github.com/ailinician/ix-gallery-hub/releases/latest"><strong>📦 最新版本下载 / Latest Release</strong></a>
   ·

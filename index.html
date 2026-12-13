@@ -82,7 +82,9 @@
             <span data-i18n="heroEyebrow">v1.0.0 正式版 · Fluent 2 深色设计 · 支持 8 种语言</span>
           </div>
 
-          <h1 data-i18n="heroTitle">把你的 Xbox 高光时刻，随时装进口袋</h1>
+          <h1>
+            <span data-i18n="heroTitleLine1">把你的 Xbox 高光时刻，</span><span class="hero-title-break" data-i18n="heroTitleLine2">随时装进口袋</span>
+          </h1>
 
           <p class="hero-lead" data-i18n="heroLead">
             专为 Xbox 玩家打造的 Android 游戏画廊与伴侣应用。随时浏览并保存云端截图与精彩录像、扫码直连你的 Windows 电脑画廊、一键整理杂乱的 OneDrive，还能解锁专属深度游玩画像。
@@ -108,8 +110,10 @@
 
           <p class="hero-meta-note">
             <span data-i18n="heroMetaRecommended">arm64-v8a · 适用于绝大多数现代安卓手机</span>
-            <code>v1.0.0</code>
-            <code id="heroArm64Size">30.1 MB</code>
+            <span class="hero-meta-chips">
+              <code>v1.0.0</code>
+              <code id="heroArm64Size">30.1 MB</code>
+            </span>
           </p>
 
           <div class="trust-strip">
@@ -162,7 +166,7 @@
                   <span data-i18n="tierPhone">手机相册</span>
                 </span>
               </div>
-              <span class="version-chip">Signed APK · v1.0.0</span>
+              <span class="version-chip" data-i18n="versionChip">正式签名 APK · v1.0.0</span>
             </div>
           </div>
         </div>
@@ -176,7 +180,7 @@
           <div>
             <h2 class="section-title" data-i18n="previewTitle">为 Xbox 玩家打磨的掌上画廊</h2>
             <p class="section-subtitle" data-i18n="previewSubtitle">
-              切换下方功能视图，体验 Fluent 2 深色质感；右侧可试切精选主题色（应用内含 21 款游戏配色，并支持同步你的 Xbox 主机主色调）。
+              切换下方功能视图，体验 Fluent 2 深色质感，也可随时试切精选主题色（应用内含 21 款游戏配色，并支持同步你的 Xbox 主机主色调）。
             </p>
           </div>
 
@@ -189,7 +193,7 @@
 
         <div class="showcase-grid">
           <div class="feature-tabs" role="tablist" aria-label="App feature views">
-            <button type="button" class="feature-tab" role="tab" aria-selected="true" data-tab="cloud">
+            <button type="button" id="tab-cloud" class="feature-tab" role="tab" aria-selected="true" aria-controls="phonePreviewPanel" tabindex="0" data-tab="cloud">
               <div class="feature-tab-head">
                 <span class="feature-tab-title">
                   <span class="feature-tab-icon" aria-hidden="true">
@@ -206,7 +210,7 @@
               </p>
             </button>
 
-            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="pc">
+            <button type="button" id="tab-pc" class="feature-tab" role="tab" aria-selected="false" aria-controls="phonePreviewPanel" tabindex="-1" data-tab="pc">
               <div class="feature-tab-head">
                 <span class="feature-tab-title">
                   <span class="feature-tab-icon" aria-hidden="true">
@@ -224,7 +228,7 @@
               </p>
             </button>
 
-            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="profile">
+            <button type="button" id="tab-profile" class="feature-tab" role="tab" aria-selected="false" aria-controls="phonePreviewPanel" tabindex="-1" data-tab="profile">
               <div class="feature-tab-head">
                 <span class="feature-tab-title">
                   <span class="feature-tab-icon" aria-hidden="true">
@@ -242,7 +246,7 @@
               </p>
             </button>
 
-            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-tab="onedrive">
+            <button type="button" id="tab-onedrive" class="feature-tab" role="tab" aria-selected="false" aria-controls="phonePreviewPanel" tabindex="-1" data-tab="onedrive">
               <div class="feature-tab-head">
                 <span class="feature-tab-title">
                   <span class="feature-tab-icon" aria-hidden="true">
@@ -262,7 +266,7 @@
 
           <div class="phone-stage">
             <p id="mobileTabSummary" class="mobile-tab-summary" aria-live="polite"></p>
-            <div class="phone-frame" aria-live="polite">
+            <div id="phonePreviewPanel" class="phone-frame" role="tabpanel" aria-labelledby="tab-cloud" aria-live="polite">
               <div class="phone-screen">
                 <div class="phone-statusbar">
                   <span>9:41</span>
@@ -470,7 +474,7 @@
         </div>
 
         <div class="dl-utility-bar">
-          <span data-i18n="dlVerifyTip">下载后可对照下方校验清单核验文件完整性，确保安装包未经篡改。</span>
+          <span data-i18n="dlVerifyTip">下载后可对照校验清单核验文件完整性，确保安装包未经篡改。</span>
           <div class="dl-utility-links">
             <a href="https://github.com/ailinician/ix-gallery-hub/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
             <a href="https://github.com/ailinician/ix-gallery-hub/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAllReleases">查看 GitHub Releases 发布说明</a>

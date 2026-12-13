@@ -29,13 +29,14 @@
   };
 
   // Curated 6-color subset from media_vault_core/lib/src/theme/vault_color_palette.dart
+  // Localized names match media_vault_app/lib/l10n/app_zh.arb & app_en.arb
   const CURATED_ACCENTS = [
     {
       id: "forest_green",
       hex: "#107C10",
       readableDark: "#3FB950",
       nameZh: "原野征途",
-      nameEn: "Wilderness",
+      nameEn: "Wilderness Trail",
     },
     {
       id: "ice_storm_blue",
@@ -63,14 +64,14 @@
       hex: "#F7D154",
       readableDark: "#F7D154",
       nameZh: "避难日光",
-      nameEn: "Vault Gold",
+      nameEn: "Vault Daylight",
     },
     {
       id: "spirit_cyan",
       hex: "#00E5FF",
       readableDark: "#2EEBFF",
       nameZh: "灵光潮汐",
-      nameEn: "Spirit Cyan",
+      nameEn: "Spirit Tide",
     },
   ];
 
@@ -85,7 +86,8 @@
       navDownload: "下载与校验",
       navDownloadCta: "下载 APK",
       heroEyebrow: "v1.0.0 正式版 · Fluent 2 深色设计 · 支持 8 种语言",
-      heroTitle: "把你的 Xbox 高光时刻，随时装进口袋",
+      heroTitleLine1: "把你的 Xbox 高光时刻，",
+      heroTitleLine2: "随时装进口袋",
       heroLead:
         "专为 Xbox 玩家打造的 Android 游戏画廊与伴侣应用。随时浏览并保存云端截图与精彩录像、扫码直连你的 Windows 电脑画廊、一键整理杂乱的 OneDrive，还能解锁专属深度游玩画像。",
       heroDownloadPrimary: "下载 Android 版（推荐）",
@@ -97,9 +99,10 @@
       tierCloud: "Xbox 云端",
       tierRemote: "Windows 电脑",
       tierPhone: "手机相册",
+      versionChip: "正式签名 APK · v1.0.0",
       previewTitle: "为 Xbox 玩家打磨的掌上画廊",
       previewSubtitle:
-        "切换下方功能视图，体验 Fluent 2 深色质感；右侧可试切精选主题色（应用内含 21 款游戏配色，并支持同步你的 Xbox 主机主色调）。",
+        "切换下方功能视图，体验 Fluent 2 深色质感，也可随时试切精选主题色（应用内含 21 款游戏配色，并支持同步你的 Xbox 主机主色调）。",
       accentLabel: "主题色预览",
       tabCloudTitle: "Xbox 云端画廊",
       tabCloudTag: "随时保存防过期",
@@ -188,7 +191,8 @@
       navDownload: "Download",
       navDownloadCta: "Get APK",
       heroEyebrow: "v1.0.0 Release · Fluent 2 Dark · 8 Languages Built-In",
-      heroTitle: "Your Xbox Highlights, Always in Your Pocket",
+      heroTitleLine1: "Your Xbox Highlights, ",
+      heroTitleLine2: "Always in Your Pocket",
       heroLead:
         "An Android gallery and companion built for Xbox players. Save cloud screenshots and game clips before they expire, stream your Windows PC library over an encrypted link, organize cluttered OneDrive folders, and explore your Play Profile.",
       heroDownloadPrimary: "Download for Android (Recommended)",
@@ -200,9 +204,10 @@
       tierCloud: "Xbox Cloud",
       tierRemote: "Windows PC",
       tierPhone: "Phone Gallery",
+      versionChip: "Signed APK · v1.0.0",
       previewTitle: "A Pocket Gallery Crafted for Xbox Players",
       previewSubtitle:
-        "Switch views below to preview the Fluent 2 interface, or try a curated accent on the right (the app includes 21 game palettes plus live Xbox console color sync).",
+        "Switch views below to preview the Fluent 2 interface, or try a curated accent preset (the app includes 21 game palettes plus live Xbox console color sync).",
       accentLabel: "Accent preview",
       tabCloudTitle: "Xbox Cloud Gallery",
       tabCloudTag: "Save before expiry",
@@ -262,7 +267,7 @@
       dlBtnX64: "Download x86_64 APK",
       copyHash: "Copy SHA-256",
       copiedHash: "Copied",
-      dlVerifyTip: "Verify your download against the official SHA-256 checksum manifest below.",
+      dlVerifyTip: "Verify your download against the SHA-256 checksum manifest below to ensure integrity.",
       dlAllReleases: "View GitHub Releases & Changelog",
       faq1Q: "How do I install the downloaded APK?",
       faq1A:
@@ -432,10 +437,14 @@
 
     // Drop-in real screenshot support
     const overrideSrc = SCREENSHOT_OVERRIDES[currentTab];
+    body.classList.toggle("has-screenshot", Boolean(overrideSrc));
     if (overrideSrc) {
       body.innerHTML = `<img class="phone-screenshot-img" src="${overrideSrc}" alt="${currentTab} screenshot" />`;
       return;
     }
+
+    const playSvg = `<span class="mock-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg></span>`;
+    const folderSvg = `<svg class="mock-folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
 
     if (currentTab === "cloud") {
       body.innerHTML = `
@@ -457,6 +466,7 @@
           </div>
           <div class="mock-shot mock-shot-2">
             <span class="mock-shot-badge">0:30</span>
+            ${playSvg}
             <span class="mock-shot-label">Forza Horizon 5</span>
           </div>
           <div class="mock-shot mock-shot-3">
@@ -465,6 +475,7 @@
           </div>
           <div class="mock-shot mock-shot-4">
             <span class="mock-shot-badge">0:45</span>
+            ${playSvg}
             <span class="mock-shot-label">Ori</span>
           </div>
         </div>
@@ -487,15 +498,15 @@
         </div>
         <div class="mock-folder-list">
           <div class="mock-folder">
-            <span>Forza Horizon 5</span>
+            <span class="mock-folder-name">${folderSvg}Forza Horizon 5</span>
             <span class="mock-muted">642 ${isZh ? "项" : "items"} · 4K</span>
           </div>
           <div class="mock-folder">
-            <span>Cyberpunk 2077</span>
+            <span class="mock-folder-name">${folderSvg}Cyberpunk 2077</span>
             <span class="mock-muted">419 ${isZh ? "项" : "items"} · HDR</span>
           </div>
           <div class="mock-folder">
-            <span>Halo Infinite</span>
+            <span class="mock-folder-name">${folderSvg}Halo Infinite</span>
             <span class="mock-muted">312 ${isZh ? "项" : "items"}</span>
           </div>
         </div>
@@ -521,6 +532,11 @@
           <div class="mock-bars-24h">
             ${bars.map((h) => `<span style="height:${h}%"></span>`).join("")}
           </div>
+          <div class="mock-bars-axis">
+            <span>00:00</span>
+            <span>12:00</span>
+            <span>22:00</span>
+          </div>
         </div>
         <div class="mock-card">
           <div class="mock-row">
@@ -545,15 +561,15 @@
         </div>
         <div class="mock-folder-list">
           <div class="mock-folder">
-            <span>📁 Forza Horizon 5</span>
+            <span class="mock-folder-name">${folderSvg}Forza Horizon 5</span>
             <span class="mock-muted">142 →</span>
           </div>
           <div class="mock-folder">
-            <span>📁 Halo Infinite</span>
+            <span class="mock-folder-name">${folderSvg}Halo Infinite</span>
             <span class="mock-muted">118 →</span>
           </div>
           <div class="mock-folder">
-            <span>📁 Elden Ring</span>
+            <span class="mock-folder-name">${folderSvg}Elden Ring</span>
             <span class="mock-muted">126 →</span>
           </div>
         </div>
@@ -586,6 +602,13 @@
       if (found) btn.title = lang === "zh-CN" ? found.nameZh : found.nameEn;
     });
 
+    document.querySelectorAll(".copy-hash-btn").forEach((btn) => {
+      if (btn._copyTimer) {
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = null;
+      }
+    });
+
     try {
       localStorage.setItem("ixgh_lang", lang);
     } catch (_) {}
@@ -614,21 +637,70 @@
     });
   }
 
-  function selectTab(tabId) {
+  function selectTab(tabId, { focusTab = false } = {}) {
     currentTab = tabId || "cloud";
+    const panel = document.getElementById("phonePreviewPanel");
     document.querySelectorAll(".feature-tab").forEach((t) => {
-      t.setAttribute("aria-selected", String(t.dataset.tab === currentTab));
+      const isSelected = t.dataset.tab === currentTab;
+      t.setAttribute("aria-selected", String(isSelected));
+      t.setAttribute("tabindex", isSelected ? "0" : "-1");
+      if (isSelected) {
+        if (panel && t.id) panel.setAttribute("aria-labelledby", t.id);
+        if (focusTab) t.focus();
+      }
     });
     renderPhoneScreen();
   }
 
   function initTabs() {
     const tabs = Array.from(document.querySelectorAll(".feature-tab"));
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => {
         selectTab(tab.dataset.tab || "cloud");
       });
+      tab.addEventListener("keydown", (e) => {
+        let nextIndex = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (e.key === "Home") {
+          nextIndex = 0;
+        } else if (e.key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          e.preventDefault();
+          selectTab(tabs[nextIndex].dataset.tab || "cloud", { focusTab: true });
+        }
+      });
     });
+  }
+
+  async function copyTextWithFallback(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.pointerEvents = "none";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      if (copied) return true;
+    } catch (_) {}
+
+    return false;
   }
 
   function initCopyButtons() {
@@ -638,15 +710,16 @@
         const target = targetId ? document.getElementById(targetId) : null;
         if (!target) return;
         const text = target.textContent.trim();
-        try {
-          await navigator.clipboard.writeText(text);
+        const copied = await copyTextWithFallback(text);
+        if (copied) {
+          if (btn._copyTimer) clearTimeout(btn._copyTimer);
           const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["zh-CN"];
           btn.textContent = dict.copiedHash;
-          setTimeout(() => {
+          btn._copyTimer = setTimeout(() => {
+            btn._copyTimer = null;
             btn.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["zh-CN"]).copyHash;
           }, 1600);
-        } catch (_) {
-          // Fallback selection if clipboard API is unavailable
+        } else {
           window.prompt("SHA-256:", text);
         }
       });
